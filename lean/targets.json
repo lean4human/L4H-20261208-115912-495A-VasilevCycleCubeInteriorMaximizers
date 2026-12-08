@@ -24,6 +24,30 @@
           "value": "该分类判定在哪些循环长度下极值集合在旋转意义下只有连续区间这一种形状，并刻画八顶点圈图中所有达到最值的四元集。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 8 case forces k = 4. The v1 discussion's completeness threshold s+1 ≥ n/2 would wrongly include the eight-cycle cube. The graph distance definition gives the missing antipodal edges, and the proceedings inequality s ≥ n/2 excludes this case.",
+        "correspondence": {
+          "conclusion": "The maximum is 3k−6 at every admissible size. Equality characterizes cyclic intervals at n ≥ 9 and transversals of antipodal pairs at n = 8.",
+          "correspondence": "Set cardinality identifies k, the uniform upper bound and witness identify the maximum, and the equivalence identifies exactly the attaining vertex sets.",
+          "definitions": "Fin n represents the residues, and the induced edgeSet counts unordered distinct pairs at cyclic distance at most three. Cyclic intervals are translates of an initial segment.",
+          "hypotheses": "The audited restriction fixes s = 3. The target sets n = m+8 and restricts the vertex set size k to 4 ≤ k ≤ n−4.",
+          "reviewer": "site-review-Rge4rvFHze4_jW2o4eAImcDygG0bhEBx46Pl4P38_aI",
+          "scope": "This is the interior-size cube subcase of the general question. The square, fourth power and sizes outside the stated cube range are distinct scopes.",
+          "source_statement": "arXiv:2601.06912v1, §1, p. 2, the paragraph beginning “Note that Theorem 1 does not provide the classification of maximizers”, after Theorem 1 (p. 1)."
+        },
+        "dependencies": "The fixed arXiv v1 question and definition, Theorem 1 and Corollary 3, the corresponding question on proceedings page 79, and the pinned CycleCubeIsoperimetry.classification and attains_bound declarations.",
+        "domains": "Positive cycle lengths and sizes in the paper become natural numbers satisfying the target bounds. Every subset of a finite cycle is represented by a Finset.",
+        "evidence": {
+          "audit_sha256": "430cc15b307d86c41c4e244799d644608970f0557296f6d85a41ceeb433b8ceb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "076c0cb3705d7b3fa326478642b0a4f6034a1bdd6abbb096be887926490241f4"
+        },
+        "nonvacuity": "The initial k-interval attains 3k−6 for every admissible n,k. In the eight-vertex case, an antipodal transversal induces all six possible edges.",
+        "preparer": "site-publication-97fdb7a25c6f0ed0b7d39c5708ea24bc8ad15943",
+        "reviewer": "site-review-Rge4rvFHze4_jW2o4eAImcDygG0bhEBx46Pl4P38_aI",
+        "source_sha256": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50",
+        "target_digest": "ea8e4cb557f39b961f3035f2dedbec5561991cfaf874a2287ccf91349ee86a0c"
+      },
       "source": {
         "authors": [
           "Kristiyan Vasilev"
@@ -34,7 +58,7 @@
         "revision": "97fdb7a25c6f0ed0b7d39c5708ea24bc8ad15943",
         "sha256": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea8e4cb557f39b961f3035f2dedbec5561991cfaf874a2287ccf91349ee86a0c"
     }
   }

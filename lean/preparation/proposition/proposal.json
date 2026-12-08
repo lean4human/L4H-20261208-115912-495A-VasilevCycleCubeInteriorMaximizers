@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C_n^3$ be the cube of the cycle with vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Two distinct vertices are adjacent when their distance along the shorter arc of the cycle is at most three.",
+      "id": "cycle-cube",
+      "lean_fragment": "noncomputable def vasilevCycleCube (n : ℕ) : SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph n).edist x y ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex set $U$, write $e(U)$ for the number of undirected edges with both endpoints in $U$.",
+      "id": "induced-edge-count",
+      "lean_fragment": "noncomputable def vasilevCycleCubeEdgeCount {n : ℕ} (U : Finset (Fin n)) : ℕ :=\n  Nat.card (((vasilevCycleCube n).induce (U : Set (Fin n))).edgeSet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 8$ and $4\\le k\\le n-4$, determine the maximum of $e(U)$ over $k$-vertex sets and classify all maximizers.",
+      "id": "admissible-range",
+      "lean_fragment": "  ∀ m : ℕ,\n    (∀ U : Finset (Fin (m + 8)), 4 ≤ U.card → U.card ≤ m + 8 - 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the maximum $3k-6$",
+      "id": "upper-bound",
+      "lean_fragment": "vasilevCycleCubeEdgeCount U ≤ 3 * U.card - 6 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 9$, $U$ consists of $k$ cyclically consecutive vertices.",
+      "id": "interval-equality",
+      "lean_fragment": "(vasilevCycleCubeEdgeCount U = 3 * U.card - 6 ↔\n          (9 ≤ m + 8 ∧ vasilevCycleCubeInterval U) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=8$, necessarily $k=4$, and $U$ contains exactly one vertex from each antipodal pair $\\{x,x+4\\}$, with addition modulo $8$.",
+      "id": "eight-vertex-equality",
+      "lean_fragment": "(m + 8 = 8 ∧ ∀ x : Fin (m + 8), x ∈ U ↔ x + 4 ∉ U))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "attained at every such size",
+      "id": "attainment",
+      "lean_fragment": "(∀ k : ℕ, 4 ≤ k → k ≤ m + 8 - 4 →\n      ∃ U : Finset (Fin (m + 8)), U.card = k ∧\n        vasilevCycleCubeEdgeCount U = 3 * k - 6)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97fdb7a25c6f0ed0b7d39c5708ea24bc8ad15943",
+  "reading": {
+    "en": {
+      "contribution": "The target records the exact maximum and the full equality classification for n ≥ 8 and 4 ≤ k ≤ n−4 in the third power. It also asks for attainment at each admissible size.",
+      "credit": "Kristiyan Vasilev posed the general classification question in arXiv:2601.06912v1 on 11 January 2026 and in the proceedings version on page 79. Theorem 1 gives interval optimality and Corollary 3 gives the value in this range. The proceedings credit Makai, Pasch, Petrova and Schiller for a parallel interval-optimality result. TrureTuring contributors formalized the complete third-power classification in the stated range.",
+      "motivation": "Vasilev proved that cyclic intervals maximize the induced edge count in a cycle power and asked for all maximizers. The third power gives a case where the eight-cycle allows additional attaining sets.",
+      "statement": "Let $C_n^3$ be the cube of the cycle with vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Two distinct vertices are adjacent when their distance along the shorter arc of the cycle is at most three. For a vertex set $U$, write $e(U)$ for the number of undirected edges with both endpoints in $U$.\n\nFor every $n\\ge 8$ and $4\\le k\\le n-4$, determine the maximum of $e(U)$ over $k$-vertex sets and classify all maximizers. Is the maximum $3k-6$, attained at every such size, with exactly the following equality cases?\n\n- For $n\\ge 9$, $U$ consists of $k$ cyclically consecutive vertices.\n- For $n=8$, necessarily $k=4$, and $U$ contains exactly one vertex from each antipodal pair $\\{x,x+4\\}$, with addition modulo $8$.",
+      "title": "Vasilev’s maximizer classification for the cube of a cycle in the interior size range"
+    },
+    "zh": {
+      "contribution": "目标刻画三次幂情形在 n ≥ 8 且 4 ≤ k ≤ n−4 时的准确最大值和全部取等情形，并要求每个允许大小均能达到该值。",
+      "credit": "Kristiyan Vasilev 在 2026 年 1 月 11 日的 arXiv:2601.06912v1 及会议论文第 79 页提出一般分类问题。原文定理 1 给出连续区间的最优性，推论 3 给出此范围的最大值。会议版指出 Makai、Pasch、Petrova 和 Schiller 有平行的区间最优性结果。TrureTuring 贡献者形式化了所述范围内三次幂的完整分类。",
+      "motivation": "Vasilev 证明连续区间在圈图幂中可使诱导边数达到最大，并询问所有极值集合的分类。对八顶点圈图的三次幂，还有其他形状的集合可以取等。",
+      "statement": "设 $C_n^3$ 为圈图 $C_n$ 的三次幂，顶点集为 $\\mathbb{Z}/n\\mathbb{Z}$。两个不同的顶点相邻当且仅当它们在原圈图中沿较短弧的距离至多为三。对顶点集 $U$，记 $e(U)$ 为两个端点均在 $U$ 中的无向边数。\n\n对每个 $n\\ge 8$ 和 $4\\le k\\le n-4$，求所有 $k$ 元顶点集中 $e(U)$ 的最大值，并分类全部极值集合。最大值是否恒为 $3k-6$，在每个允许的大小都能取到，且取等情形恰好如下？\n\n- 当 $n\\ge 9$ 时，$U$ 由沿圈连续的 $k$ 个顶点组成。\n- 当 $n=8$ 时，必有 $k=4$，且 $U$ 从每个对径顶点对 $\\{x,x+4\\}$ 中恰取一个顶点，其中加法按模 $8$ 计算。",
+      "title": "Vasilev 的圈图三次幂极值集合分类（内部大小范围）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115912-495A-VasilevCycleCubeInteriorMaximizers",
+  "review_scope": {
+    "boundary_cases": "The n = 8 case forces k = 4. The v1 discussion's completeness threshold s+1 ≥ n/2 would wrongly include the eight-cycle cube. The graph distance definition gives the missing antipodal edges, and the proceedings inequality s ≥ n/2 excludes this case.",
+    "correspondence": {
+      "conclusion": "The maximum is 3k−6 at every admissible size. Equality characterizes cyclic intervals at n ≥ 9 and transversals of antipodal pairs at n = 8.",
+      "correspondence": "Set cardinality identifies k, the uniform upper bound and witness identify the maximum, and the equivalence identifies exactly the attaining vertex sets.",
+      "definitions": "Fin n represents the residues, and the induced edgeSet counts unordered distinct pairs at cyclic distance at most three. Cyclic intervals are translates of an initial segment.",
+      "hypotheses": "The audited restriction fixes s = 3. The target sets n = m+8 and restricts the vertex set size k to 4 ≤ k ≤ n−4.",
+      "reviewer": "site-review-Rge4rvFHze4_jW2o4eAImcDygG0bhEBx46Pl4P38_aI",
+      "scope": "This is the interior-size cube subcase of the general question. The square, fourth power and sizes outside the stated cube range are distinct scopes.",
+      "source_statement": "arXiv:2601.06912v1, §1, p. 2, the paragraph beginning “Note that Theorem 1 does not provide the classification of maximizers”, after Theorem 1 (p. 1)."
+    },
+    "dependencies": "The fixed arXiv v1 question and definition, Theorem 1 and Corollary 3, the corresponding question on proceedings page 79, and the pinned CycleCubeIsoperimetry.classification and attains_bound declarations.",
+    "domains": "Positive cycle lengths and sizes in the paper become natural numbers satisfying the target bounds. Every subset of a finite cycle is represented by a Finset.",
+    "nonvacuity": "The initial k-interval attains 3k−6 for every admissible n,k. In the eight-vertex case, an antipodal transversal induces all six possible edges.",
+    "preparer": "site-publication-97fdb7a25c6f0ed0b7d39c5708ea24bc8ad15943",
+    "reviewer": "site-review-Rge4rvFHze4_jW2o4eAImcDygG0bhEBx46Pl4P38_aI",
+    "source_sha256": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50",
+    "target_digest": "ea8e4cb557f39b961f3035f2dedbec5561991cfaf874a2287ccf91349ee86a0c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kristiyan Vasilev"
+    ],
+    "locator": "arXiv:2601.06912v1, §1, p. 2, the paragraph beginning “Note that Theorem 1 does not provide the classification of maximizers”, after Theorem 1 (p. 1).",
+    "path": "README.md",
+    "prior_credit": "Vasilev posed the general classification question. Theorem 1 proves that cyclic intervals attain the maximum. In the stated cube range, an interval contains (k−1)+(k−2)+(k−3) edges, giving the value in Corollary 3. TrureTuring contributors subsequently proved the upper bound, both directions of the equality classification and attainment for the stated cube range in CycleCubeIsoperimetry.classification and CycleCubeIsoperimetry.attains_bound.",
+    "revision": "97fdb7a25c6f0ed0b7d39c5708ea24bc8ad15943",
+    "sha256": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50"
+  },
+  "source_digest": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50",
+  "sources": {
+    "README.md": {
+      "sha256": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The third power of the cycle on the residues modulo n. -/\nnoncomputable def vasilevCycleCube (n : ℕ) : SimpleGraph (Fin n) where\n  Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph n).edist x y ≤ 3\n  symm.symm x y h := ⟨h.1.symm, by simpa only [(SimpleGraph.cycleGraph n).edist_comm] using h.2⟩\n  loopless.irrefl x h := h.1 rfl\n\n/-- The cardinality of the undirected edge set induced by U. -/\nnoncomputable def vasilevCycleCubeEdgeCount {n : ℕ} (U : Finset (Fin n)) : ℕ :=\n  Nat.card (((vasilevCycleCube n).induce (U : Set (Fin n))).edgeSet)\n\n/-- A translate of the first U.card residues modulo n. -/\ndef vasilevCycleCubeInterval {n : ℕ} (U : Finset (Fin n)) : Prop :=\n  ∃ a : Fin n, ∀ i : Fin n, a + i ∈ U ↔ i.val < U.card\n\n/-- The interior range of the cube case of Vasilev's classification question.\nThe length n is parameterized as m + 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ,\n    (∀ U : Finset (Fin (m + 8)), 4 ≤ U.card → U.card ≤ m + 8 - 4 →\n      vasilevCycleCubeEdgeCount U ≤ 3 * U.card - 6 ∧\n        (vasilevCycleCubeEdgeCount U = 3 * U.card - 6 ↔\n          (9 ≤ m + 8 ∧ vasilevCycleCubeInterval U) ∨\n          (m + 8 = 8 ∧ ∀ x : Fin (m + 8), x ∈ U ↔ x + 4 ∉ U))) ∧\n    (∀ k : ℕ, 4 ≤ k → k ≤ m + 8 - 4 →\n      ∃ U : Finset (Fin (m + 8)), U.card = k ∧\n        vasilevCycleCubeEdgeCount U = 3 * k - 6)\n",
+    "state": "preparing",
+    "target_digest": "ea8e4cb557f39b961f3035f2dedbec5561991cfaf874a2287ccf91349ee86a0c"
+  },
+  "target_id": "proposition"
+}
