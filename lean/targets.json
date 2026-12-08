@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115912-495A-VasilevCycleCubeInteriorMaximizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $C_n^3$ be the cube of the cycle with vertex set $\\mathbb{Z}/n\\mathbb{Z}$. Two distinct vertices are adjacent when their distance along the shorter arc of the cycle is at most three. For a vertex set $U$, write $e(U)$ for the number of undirected edges with both endpoints in $U$.\n\nFor every $n\\ge 8$ and $4\\le k\\le n-4$, determine the maximum of $e(U)$ over $k$-vertex sets and classify all maximizers. Is the maximum $3k-6$, attained at every such size, with exactly the following equality cases?\n\n- For $n\\ge 9$, $U$ consists of $k$ cyclically consecutive vertices.\n- For $n=8$, necessarily $k=4$, and $U$ contains exactly one vertex from each antipodal pair $\\{x,x+4\\}$, with addition modulo $8$.",
+          "title": "Vasilev’s maximizer classification for the cube of a cycle in the interior size range",
+          "value": "The classification determines when a cyclic interval is the only extremal shape up to rotation, and identifies every extremal four-set on the eight-cycle."
+        },
+        "zh": {
+          "statement": "设 $C_n^3$ 为圈图 $C_n$ 的三次幂，顶点集为 $\\mathbb{Z}/n\\mathbb{Z}$。两个不同的顶点相邻当且仅当它们在原圈图中沿较短弧的距离至多为三。对顶点集 $U$，记 $e(U)$ 为两个端点均在 $U$ 中的无向边数。\n\n对每个 $n\\ge 8$ 和 $4\\le k\\le n-4$，求所有 $k$ 元顶点集中 $e(U)$ 的最大值，并分类全部极值集合。最大值是否恒为 $3k-6$，在每个允许的大小都能取到，且取等情形恰好如下？\n\n- 当 $n\\ge 9$ 时，$U$ 由沿圈连续的 $k$ 个顶点组成。\n- 当 $n=8$ 时，必有 $k=4$，且 $U$ 从每个对径顶点对 $\\{x,x+4\\}$ 中恰取一个顶点，其中加法按模 $8$ 计算。",
+          "title": "Vasilev 的圈图三次幂极值集合分类（内部大小范围）",
+          "value": "该分类判定在哪些循环长度下极值集合在旋转意义下只有连续区间这一种形状，并刻画八顶点圈图中所有达到最值的四元集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kristiyan Vasilev"
+        ],
+        "locator": "arXiv:2601.06912v1, §1, p. 2, the paragraph beginning “Note that Theorem 1 does not provide the classification of maximizers”, after Theorem 1 (p. 1).",
+        "path": "README.md",
+        "prior_credit": "Vasilev posed the general classification question. Theorem 1 proves that cyclic intervals attain the maximum. In the stated cube range, an interval contains (k−1)+(k−2)+(k−3) edges, giving the value in Corollary 3. TrureTuring contributors subsequently proved the upper bound, both directions of the equality classification and attainment for the stated cube range in CycleCubeIsoperimetry.classification and CycleCubeIsoperimetry.attains_bound.",
+        "revision": "97fdb7a25c6f0ed0b7d39c5708ea24bc8ad15943",
+        "sha256": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50"
+      },
+      "state": "preparing",
+      "target_digest": "ea8e4cb557f39b961f3035f2dedbec5561991cfaf874a2287ccf91349ee86a0c"
+    }
+  }
 }
