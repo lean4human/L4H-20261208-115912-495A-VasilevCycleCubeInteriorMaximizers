@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 8 the graph lacks precisely the four edges at antipodal distance four.",
+      "clause": "cycle-cube",
+      "conclusion": "The graph joins exactly those distinct pairs at distance one, two or three.",
+      "definitions": "Fin n represents residues modulo n. The cycleGraph edges are consecutive residues. Its extended graph distance is finite and equals the shorter arc length on these cycles.",
+      "dependencies": "The arXiv v1 introduction and Notation paragraph give the power and cyclic distance. Mathlib provides Fin, cycleGraph and edist.",
+      "hypotheses": "The target uses n ≥ 8, so all evaluated graphs are ordinary simple cycles. The distinctness clause excludes loops.",
+      "nonvacuity": "For admissible n, residues 0 and 3 are adjacent, and residues 0 and 4 are at distance four.",
+      "quantifiers": "Adjacency is defined for every pair of residues, for each admissible cycle length.",
+      "scope_and_credit": "Kristiyan Vasilev defines general cycle powers. This target fixes the exponent at three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty induced edge set has cardinality zero. For four vertices the count is at most six.",
+      "clause": "induced-edge-count",
+      "conclusion": "The Lean cardinality counts each edge whose two endpoints belong to U once.",
+      "definitions": "The induced graph has vertices in U. Its edgeSet consists of unordered pairs joined in the cube, and Nat.card counts its elements.",
+      "dependencies": "The arXiv v1 introduction defines e(U) for a simple undirected graph. The wrapper proves the equality with the upstream edgeFinset cardinality.",
+      "hypotheses": "The original graph is simple and undirected. Every subset of Fin n has a Finset representation.",
+      "nonvacuity": "On the eight-cycle cube, the set {0,1,2,3} induces all six possible edges.",
+      "quantifiers": "The count applies to every finite vertex set U.",
+      "scope_and_credit": "The objective is Vasilev's induced edge count, with the exponent fixed at three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 the admissible size is exactly four. At m = 1 both sizes four and five are covered.",
+      "clause": "admissible-range",
+      "conclusion": "The upper bound and exact classification apply uniformly to the entire selected size range.",
+      "definitions": "U.card is k and m + 8 - 4 equals n minus four as an ordinary nonnegative integer.",
+      "dependencies": "The paper asks for maximizers after Theorem 1. The fixed TrureTuring cube dossier specifies the interior range.",
+      "hypotheses": "The two inequalities require at least four vertices in U and at least four outside U.",
+      "nonvacuity": "For each allowable n there are admissible sizes, and {0,…,k−1} supplies a set of each such size.",
+      "quantifiers": "Each n ≥ 8 has a unique natural m with n = m + 8. The target ranges over every U of admissible cardinality and every admissible k for attainment.",
+      "scope_and_credit": "The power and size restrictions identify one subcase of Vasilev's general classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 4 the upper bound equals six, the complete four-vertex edge count.",
+      "clause": "upper-bound",
+      "conclusion": "The expression 3k−6 bounds the number of induced edges from above.",
+      "definitions": "The bound is in natural-number arithmetic, which agrees with the integer expression since U.card ≥ 4.",
+      "dependencies": "Theorem 1 and Corollary 3 give the value. The pinned TrureTuring classification also proves the upper bound.",
+      "hypotheses": "For s = 3 the size bound implies k + s < n, as in Corollary 3.",
+      "nonvacuity": "The explicitly quantified attainment clause yields equality at every allowable size.",
+      "quantifiers": "The inequality holds for every U under the size hypotheses.",
+      "scope_and_credit": "Vasilev receives credit for the value and interval optimality. The formal proof re-establishes the bound along with classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval can wrap around zero, and both size endpoints 4 and n−4 are included.",
+      "clause": "interval-equality",
+      "conclusion": "Exactly the translates of {0,…,k−1} attain equality in this length range.",
+      "definitions": "vasilevCycleCubeInterval demands a starting residue a such that membership of a+i is equivalent to i.val < U.card for all residues i.",
+      "dependencies": "Theorem 1 supplies interval optimality. CycleCubeIsoperimetry.classification supplies the converse in the stated range.",
+      "hypotheses": "The other disjunct requires n = 8, so the interval clause alone determines equality for n ≥ 9.",
+      "nonvacuity": "The interval starting at zero is an example at every allowable size.",
+      "quantifiers": "Both implications of equality classification apply to every admissible U for n ≥ 9.",
+      "scope_and_credit": "Vasilev posed the classification question. TrureTuring supplied the full equality characterization for the chosen cube range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both cyclic intervals and nonintervals may satisfy the condition. There are sixteen choices of one vertex from each of the four pairs.",
+      "clause": "eight-vertex-equality",
+      "conclusion": "A four-set attains six edges precisely when none of the four antipodal pairs is contained in it. Its size then forces one vertex from every pair.",
+      "definitions": "Fin addition is modulo eight in this branch. Adding four is a fixed-point-free involution, and the membership equivalence picks exactly one element in each orbit.",
+      "dependencies": "The arXiv v1 power definition yields the antipodal matching directly. The pinned classification handles the same case.",
+      "hypotheses": "The graph definition removes precisely the pairs at distance four. The interval branch requires n ≥ 9.",
+      "nonvacuity": "The sets {0,1,2,3} and {0,2,5,7} each contain one representative from each pair.",
+      "quantifiers": "At n = 8 the equivalence is tested at every residue x, under the fixed size k = 4.",
+      "scope_and_credit": "The frozen clause is part of the third-power classification. The paper's example at n = 6 is for the square.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 4 and n = 8 the initial interval is a witness. At larger lengths the initial interval works at both size endpoints.",
+      "clause": "attainment",
+      "conclusion": "This existential together with the upper bound determines the actual maximum at each k.",
+      "definitions": "The witness is a Finset of residues with exactly k elements and the given edge count.",
+      "dependencies": "Theorem 1 and Corollary 3 give interval attainment with this count. The pinned CycleCubeIsoperimetry.attains_bound proves the existential in Lean.",
+      "hypotheses": "The witness uses the same size limits as the upper bound.",
+      "nonvacuity": "For every admissible k the interval {0,…,k−1} has k−j edges at each forward distance j = 1,2,3.",
+      "quantifiers": "For every admissible n and every admissible k there exists a witnessing set U.",
+      "scope_and_credit": "Vasilev gives the written interval result. TrureTuring independently supplies the machine-checkable witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "076c0cb3705d7b3fa326478642b0a4f6034a1bdd6abbb096be887926490241f4",
+  "repository": "lean4human/L4H-20261208-115912-495A-VasilevCycleCubeInteriorMaximizers",
+  "reviewer_operation": "site-review-Rge4rvFHze4_jW2o4eAImcDygG0bhEBx46Pl4P38_aI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The immutable manuscript explicitly selects power three and the interior size range from Vasilev's classification question. The Lean graph is the power from the paper's distance definition. Its induced edge count, size bounds and modular interval predicate preserve the mathematical objects. The universal bound and existential attainment determine the exact maximum. The equivalence covers all maximizers in the restricted domain, including precisely the antipodal transversals when n = 8. The arXiv v1 discussion overstates the completeness threshold, while the frozen target implements the paper's distance definition. Original credit and later formalization credit are identified separately.",
+  "source_digest": "8a8c378cda10db3b5b6df9053852c762f75509a54fb50300261f47c77bb5eb50",
+  "target_id": "proposition"
+}
